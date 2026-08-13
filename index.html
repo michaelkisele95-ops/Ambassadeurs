@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1">
+<title>Suivi Terrain — Ambassadeurs NEXI ACADEMY</title>
+<meta name="description" content="Enregistrement des départs et retours de terrain des Ambassadeurs NEXI ACADEMY.">
+<link rel="icon" href="assets/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="top-bar">
+  <img src="assets/logo.png" alt="NEXI ACADEMY" class="top-logo">
+  <div>
+    <p class="top-title">Suivi Terrain</p>
+    <p class="top-sub">Ambassadeurs NEXI ACADEMY</p>
+  </div>
+</header>
+
+<main class="app">
+
+  <!-- ============ ACCUEIL ============ -->
+  <section class="screen" id="screen-home" data-screen>
+    <p class="eyebrow">Bonjour !</p>
+    <h1>Qu'est-ce que tu veux faire ?</h1>
+
+    <div class="choice-stack">
+      <button class="choice-card" data-goto="depart">
+        <span class="choice-icon">🚶</span>
+        <span class="choice-text">
+          <span class="choice-title">Je pars en terrain</span>
+          <span class="choice-sub">Enregistrer mon départ, mon quartier et mon créneau</span>
+        </span>
+      </button>
+
+      <button class="choice-card" data-goto="retour">
+        <span class="choice-icon">✅</span>
+        <span class="choice-text">
+          <span class="choice-title">Je termine ma sortie</span>
+          <span class="choice-sub">Clôturer mon départ et déclarer mes abonnements</span>
+        </span>
+      </button>
+
+      <button class="choice-card ghost" data-goto="historique">
+        <span class="choice-icon">📋</span>
+        <span class="choice-text">
+          <span class="choice-title">Voir l'historique récent</span>
+          <span class="choice-sub">Les dernières sorties enregistrées par l'équipe</span>
+        </span>
+      </button>
+    </div>
+  </section>
+
+  <!-- ============ DEPART ============ -->
+  <section class="screen" id="screen-depart" data-screen hidden>
+    <button class="back-link" data-goto="home">&larr; Retour</button>
+    <p class="eyebrow">Départ en terrain</p>
+    <h1>Avant de partir</h1>
+
+    <form id="formDepart" class="card-form">
+      <label class="field">
+        <span>Mon nom</span>
+        <select id="departAmbassadeur" required></select>
+      </label>
+
+      <label class="field">
+        <span>Quartier à visiter</span>
+        <input type="text" id="departQuartier" placeholder="Ex. Lemba, Kinshasa" required>
+      </label>
+
+      <label class="field">
+        <span>Créneau prévu — de</span>
+        <input type="time" id="departHeureDebut" required>
+      </label>
+
+      <label class="field">
+        <span>Créneau prévu — jusqu'à</span>
+        <input type="time" id="departHeureFin" required>
+      </label>
+
+      <p class="field-note" id="departDateAffiche"></p>
+
+      <button type="submit" class="btn btn-gold full" id="btnDepart">
+        Enregistrer mon départ
+      </button>
+      <p class="form-status" id="departStatus" role="status"></p>
+    </form>
+  </section>
+
+  <!-- ============ RETOUR ============ -->
+  <section class="screen" id="screen-retour" data-screen hidden>
+    <button class="back-link" data-goto="home">&larr; Retour</button>
+    <p class="eyebrow">Fin de sortie</p>
+    <h1>Comment ça s'est passé ?</h1>
+
+    <form id="formChercher" class="card-form">
+      <label class="field">
+        <span>Mon nom</span>
+        <select id="retourAmbassadeur" required></select>
+      </label>
+      <button type="submit" class="btn btn-ghost full" id="btnChercher">
+        Retrouver ma sortie en cours
+      </button>
+      <p class="form-status" id="chercherStatus" role="status"></p>
+    </form>
+
+    <form id="formRetour" class="card-form" hidden>
+      <div class="session-recap" id="sessionRecap"></div>
+
+      <label class="field">
+        <span>Nombre d'abonnements obtenus</span>
+        <input type="number" id="retourAbonnements" min="0" step="1" value="0" required>
+      </label>
+
+      <label class="field">
+        <span>Notes (facultatif)</span>
+        <input type="text" id="retourNotes" placeholder="Une précision utile pour le Président des Ambassadeurs">
+      </label>
+
+      <button type="submit" class="btn btn-gold full" id="btnRetour">
+        Enregistrer mon retour
+      </button>
+      <p class="form-status" id="retourStatus" role="status"></p>
+    </form>
+  </section>
+
+  <!-- ============ CONFIRMATION ============ -->
+  <section class="screen" id="screen-confirmation" data-screen hidden>
+    <div class="confirmation">
+      <span class="confirmation-icon">✓</span>
+      <h1 id="confirmationTitle">C'est enregistré.</h1>
+      <p id="confirmationText"></p>
+      <button class="btn btn-gold" data-goto="home">Retour à l'accueil</button>
+    </div>
+  </section>
+
+  <!-- ============ HISTORIQUE ============ -->
+  <section class="screen" id="screen-historique" data-screen hidden>
+    <button class="back-link" data-goto="home">&larr; Retour</button>
+    <p class="eyebrow">Vue d'ensemble</p>
+    <h1>Dernières sorties</h1>
+    <p class="form-status" id="historiqueStatus" role="status"></p>
+    <div class="history-list" id="historyList"></div>
+  </section>
+
+</main>
+
+<footer class="app-footer">
+  <p>NEXI ACADEMY — Teach yourself.</p>
+</footer>
+
+<script src="config.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
